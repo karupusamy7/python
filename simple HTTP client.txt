@@ -1,0 +1,28 @@
+import java.io.*;
+import java.net.*;
+public class simple HTTP client{
+public static void main(string[] args){
+string host="example.com";
+string path="/";
+int port=80;
+try(socket socket=new socket(host/port);
+print writer out=new print writer(socket.get out stream(),true);
+buffered reader in=new buffered reader(new input stream reader(socket.get input stream()))
+{
+    system.out.println("GET"+path+"HTTP/1.1");
+    system.out.println("host:"+host);
+    system.out.println("connection:close");
+    system.out.println();
+string line;
+while((line=in.read line())!=null){
+system.out.println(line);
+}
+}
+catch(IOException e){
+e.printstack trace();
+}
+}
+}
+
+    
+
